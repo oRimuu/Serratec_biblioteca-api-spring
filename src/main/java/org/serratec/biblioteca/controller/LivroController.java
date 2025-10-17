@@ -8,6 +8,8 @@ import org.serratec.biblioteca.repository.LivroRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/livros")
 public class LivroController {
@@ -27,24 +29,24 @@ public class LivroController {
     }
 
     @PostMapping("/varios")
-    public List<Livro> criarVarios(@RequestBody List<Livro> livros) {
+    public List<@Valid Livro> criarVarios(@RequestBody List<@Valid Livro> livros) {
         return livroRepository.saveAll(livros);
     }
-    
+
     @PostMapping
-    public Livro criar(@RequestBody Livro livro) {
+    public Livro criar(@Valid @RequestBody Livro livro) {
         return livroRepository.save(livro);
     }
-    
+
     @PutMapping("/{id}")
-    public Livro atualizar(@PathVariable Long id, @RequestBody Livro livroAtualizado) {
+    public Livro atualizar(@PathVariable Long id, @Valid @RequestBody Livro livroAtualizado) {
         Livro livro = livroRepository.findById(id)
                 .orElseThrow(() -> new LivroNotFoundException("Livro não encontrado"));
-        
+
         livro.setTitulo(livroAtualizado.getTitulo());
         livro.setQtdPaginas(livroAtualizado.getQtdPaginas());
         livro.setPublicacao(livroAtualizado.getPublicacao());
-        
+
         return livroRepository.save(livro);
     }
 
